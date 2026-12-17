@@ -1,0 +1,426 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ offre.titre }} | SunuJob</title>
+
+    <link rel="stylesheet"
+          href="{% static 'accueil/css/style.css' %}">
+
+    <style>
+        /* STYLE GÉNÉRAL */
+        body {
+            background: #f5f7f6;
+            color: #172b25;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        /* MENU */
+        .header {
+            background: #ffffff;
+            border-bottom: 1px solid #dce5df;
+        }
+
+        .header a {
+            color: #073b2a;
+            font-weight: 600;
+        }
+
+        /* CONTENU */
+        .detail-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        /* TITRE */
+        .detail-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .detail-heading span {
+            display: inline-block;
+            color: #073b2a;
+            background: #e1eee7;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .detail-heading h1 {
+            color: #073b2a;
+            font-size: 34px;
+            margin: 18px 0 8px;
+        }
+
+        .detail-heading p {
+            color: #40574b;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* CARTE */
+        .detail-card {
+            background: #ffffff;
+            padding: 35px;
+            border: 1px solid #dce5df;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .detail-card h2 {
+            color: #073b2a;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .detail-card h3 {
+            color: #073b2a;
+            font-size: 21px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .detail-card p {
+            color: #263b31;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .detail-card strong {
+            color: #073b2a;
+            font-weight: 700;
+        }
+
+        .detail-card hr {
+            border: none;
+            border-top: 1px solid #dce5df;
+            margin: 30px 0;
+        }
+
+        /* BLOC CANDIDATURE */
+        .application-section {
+            background: #f0f6f2;
+            border: 1px solid #d5e5da;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .application-section h2 {
+            color: #073b2a;
+        }
+
+        .application-section p {
+            color: #263b31;
+        }
+
+        /* BOUTONS */
+        .detail-button {
+            display: inline-block;
+            background: #073b2a;
+            color: #ffffff !important;
+            padding: 13px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .detail-button:hover {
+            background: #0b5940;
+            transform: translateY(-2px);
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 25px;
+            color: #073b2a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            text-decoration: underline;
+        }
+
+        /* MESSAGES */
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: #d9f2e2;
+            color: #14532d;
+        }
+
+        .message.warning {
+            background: #fff1cc;
+            color: #754b00;
+        }
+
+        .message.error {
+            background: #ffe0e0;
+            color: #8b1e1e;
+        }
+
+        /* PIED DE PAGE */
+        .footer {
+            background: #073b2a;
+            color: #ffffff;
+            margin-top: 50px;
+        }
+
+        .footer-bottom {
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .detail-container {
+                margin: 20px auto;
+                padding: 15px;
+            }
+
+            .detail-heading h1 {
+                font-size: 26px;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+
+            .detail-card h2 {
+                font-size: 21px;
+            }
+
+            .detail-button {
+                width: 100%;
+                text-align: center;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- MENU PRINCIPAL -->
+<header class="header">
+
+    <a href="{% url 'accueil:home' %}" class="logo">
+        Sunu<span>Job</span>
+        <small>STAGES & EMPLOIS</small>
+    </a>
+
+    <nav class="navigation">
+        <a href="{% url 'accueil:home' %}">Accueil</a>
+        <a href="{% url 'accueil:home' %}#offres">Offres</a>
+        <a href="{% url 'accueil:home' %}#entreprises">Entreprises</a>
+    </nav>
+
+    <div class="header-buttons">
+
+        {% if user.is_authenticated %}
+            <span>Bienvenue {{ user.username }}</span>
+        {% endif %}
+
+    </div>
+
+</header>
+
+
+<!-- CONTENU PRINCIPAL -->
+<main class="detail-container">
+
+    <!-- MESSAGES -->
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- TITRE DE L'OFFRE -->
+    <div class="detail-heading">
+
+        <span>
+            {% if type_offre == 'stage' %}
+                OFFRE DE STAGE
+            {% else %}
+                OFFRE D'EMPLOI
+            {% endif %}
+        </span>
+
+        <h1>{{ offre.titre }}</h1>
+
+        <p>{{ offre.entreprise.nom }}</p>
+
+    </div>
+
+
+    <!-- CARTE DES INFORMATIONS -->
+    <article class="detail-card">
+
+        <h2>Description du poste</h2>
+
+        <p>
+            {{ offre.description|linebreaks }}
+        </p>
+
+
+        <hr>
+
+
+        <h3>Informations sur l'offre</h3>
+
+        <p>
+            <strong>Entreprise :</strong>
+            {{ offre.entreprise.nom }}
+        </p>
+
+        <p>
+            <strong>Domaine :</strong>
+            {{ offre.domaine }}
+        </p>
+
+        <p>
+            <strong>Lieu :</strong>
+            {{ offre.lieu }}
+        </p>
+
+
+        {% if type_offre == 'emploi' %}
+
+            <p>
+                <strong>Type de contrat :</strong>
+                {{ offre.type_contrat }}
+            </p>
+
+            {% if offre.niveau_etude %}
+                <p>
+                    <strong>Niveau d'étude :</strong>
+                    {{ offre.niveau_etude }}
+                </p>
+            {% endif %}
+
+        {% else %}
+
+            {% if offre.duree %}
+                <p>
+                    <strong>Durée du stage :</strong>
+                    {{ offre.duree }}
+                </p>
+            {% endif %}
+
+            {% if offre.niveau_etude %}
+                <p>
+                    <strong>Niveau d'étude :</strong>
+                    {{ offre.niveau_etude }}
+                </p>
+            {% endif %}
+
+        {% endif %}
+
+
+        {% if offre.date_limite %}
+
+            <p>
+                <strong>Date limite :</strong>
+                {{ offre.date_limite|date:"d/m/Y" }}
+            </p>
+
+        {% endif %}
+
+
+        <hr>
+
+
+        <!-- CANDIDATURE SANS LETTRE DE MOTIVATION -->
+        <div class="application-section">
+
+            <h2>Déposer ma candidature</h2>
+
+            <p>
+                Vous êtes intéressé par cette opportunité ?
+                Cliquez sur le bouton ci-dessous pour envoyer
+                votre candidature.
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <form method="POST"
+                      action="{% url 'accueil:postuler' type_offre offre.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="detail-button">
+                        Envoyer ma candidature →
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>
+                    Vous devez vous connecter avec votre compte
+                    étudiant pour pouvoir postuler.
+                </p>
+
+                <a href="{% url 'accueil:home' %}"
+                   class="detail-button">
+                    Retour à l'accueil
+                </a>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- RETOUR AUX OFFRES -->
+        <a href="{% url 'accueil:home' %}#offres"
+           class="back-button">
+
+            ← Retour aux offres
+
+        </a>
+
+    </article>
+
+</main>
+
+
+<!-- PIED DE PAGE -->
+<footer class="footer">
+
+    <div class="footer-bottom">
+        © 2026 SunuJob. Tous droits réservés.
+    </div>
+
+</footer>
+
+</body>
+</html>

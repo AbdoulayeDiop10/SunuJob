@@ -1,0 +1,800 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SunuJob | Stages et Emplois</title>
+    <meta name="description" content="SunuJob facilite la recherche de stages et d'emplois au Sénégal.">
+
+    <link rel="stylesheet" href="{% static 'accueil/css/style.css' %}">
+</head>
+
+<body>
+
+    <!-- =====================================
+         MENU DE NAVIGATION
+    ====================================== -->
+    <header class="header">
+
+        <a href="#accueil" class="logo">
+            Sunu<span>Job</span>
+            <small>STAGES & EMPLOIS</small>
+        </a>
+
+        <button class="menu-toggle" id="menu-toggle"
+                aria-label="Ouvrir le menu">
+            ☰
+        </button>
+
+        <nav class="navigation" id="nav-menu">
+            <a href="#accueil">Accueil</a>
+            <a href="#offres">Offres</a>
+            <a href="#entreprises">Entreprises</a>
+            <a href="#apropos">À propos</a>
+            <a href="#equipe">Notre équipe</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-buttons">
+
+            {% if user.is_authenticated %}
+
+                {% if user.profil_etudiant %}
+                    <a href="{% url 'accueil:mes_candidatures' %}"
+                       class="login">
+                        Mon espace étudiant
+                    </a>
+
+                {% elif user.profil_entreprise %}
+                    <a href="{% url 'accueil:tableau_entreprise' %}"
+                       class="login">
+                        Espace entreprise
+                    </a>
+
+                {% else %}
+                    <a href="{% url 'accueil:home' %}"
+                       class="login">
+                        Mon espace
+                    </a>
+                {% endif %}
+
+                <form method="POST"
+                      action="{% url 'accueil:deconnexion' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="register">
+                        Déconnexion
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'accueil:connexion' %}"
+                   class="login">
+                    Connexion
+                </a>
+
+                <a href="{% url 'accueil:inscription' %}"
+                   class="register">
+                    Créer un compte
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =====================================
+             MESSAGES DJANGO
+        ====================================== -->
+        {% if messages %}
+            <div class="django-messages">
+                {% for message in messages %}
+                    <div class="django-message">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <!-- =====================================
+             BANNIÈRE PRINCIPALE
+        ====================================== -->
+        <section class="hero" id="accueil">
+
+            <div class="hero-text">
+
+                <span class="tagline">
+                    VOTRE AVENIR PROFESSIONNEL COMMENCE ICI
+                </span>
+
+                <h1>
+                    Trouvez votre talent.
+                    <span>Construisez votre avenir.</span>
+                </h1>
+
+                <p>
+                    Découvrez des offres de stage et d'emploi,
+                    rencontrez des entreprises et trouvez
+                    l'opportunité qui correspond à vos ambitions.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#offres" class="button-primary">
+                        Trouver un emploi →
+                    </a>
+
+                    <a href="#apropos" class="button-secondary">
+                        Découvrir SunuJob
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <img src="{% static 'accueil/img/hero-sunujob.png.png' %}"
+                     alt="Jeunes professionnels utilisant SunuJob">
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             RECHERCHE D'OFFRES
+        ====================================== -->
+        <section class="search-section">
+
+            <div class="section-title">
+                <span>RECHERCHE</span>
+                <h2>Quelle opportunité recherchez-vous ?</h2>
+                <p>Trouvez une offre adaptée à votre profil.</p>
+            </div>
+
+            <form class="search-form"
+                  method="GET"
+                  action="{% url 'accueil:home' %}">
+
+                <div class="search-field">
+                    <label for="metier">Métier ou compétence</label>
+
+                    <input type="text"
+                           id="metier"
+                           name="q"
+                           placeholder="Ex : Informatique"
+                           value="{{ recherche }}">
+                </div>
+
+                <div class="search-field">
+                    <label for="type-offre">Type d'offre</label>
+
+                    <select id="type-offre" name="type">
+
+                        <option value=""
+                            {% if not type_offre %}selected{% endif %}>
+                            Tous les types
+                        </option>
+
+                        <option value="stage"
+                            {% if type_offre == 'stage' %}selected{% endif %}>
+                            Stage
+                        </option>
+
+                        <option value="emploi"
+                            {% if type_offre == 'emploi' %}selected{% endif %}>
+                            Emploi
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="search-field">
+                    <label for="lieu">Localisation</label>
+
+                    <input type="text"
+                           id="lieu"
+                           name="lieu"
+                           placeholder="Ex : Dakar"
+                           value="{{ lieu }}">
+                </div>
+
+                <button type="submit" class="search-button">
+                    Rechercher →
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- =====================================
+             OFFRES DISPONIBLES
+        ====================================== -->
+        <section class="services section" id="offres">
+
+            <div class="section-title">
+                <span>NOS OPPORTUNITÉS</span>
+
+                <h2>Les offres disponibles sur SunuJob</h2>
+
+                <p>
+                    Découvrez les stages et les emplois proposés
+                    par les entreprises.
+                </p>
+            </div>
+
+            <!-- OFFRES DE STAGE -->
+            <h3>🎓 Offres de stage</h3>
+
+            <div class="service-grid">
+
+                {% for offre in offres_stage %}
+
+                    <article class="service-card">
+
+                        <div class="service-icon">🎓</div>
+
+                        <h3>{{ offre.titre }}</h3>
+
+                        <p>
+                            {{ offre.description|truncatewords:20 }}
+                        </p>
+
+                        <p>
+                            <strong>Entreprise :</strong>
+                            {{ offre.entreprise.nom }}
+                        </p>
+
+                        <p>
+                            <strong>Domaine :</strong>
+                            {{ offre.domaine }}
+                        </p>
+
+                        <p>
+                            <strong>Lieu :</strong>
+                            {{ offre.lieu }}
+                        </p>
+
+                        {% if offre.date_limite %}
+                            <p>
+                                <strong>Date limite :</strong>
+                                {{ offre.date_limite|date:"d/m/Y" }}
+                            </p>
+                        {% endif %}
+
+                        <a href="{% url 'accueil:detail_offre' 'stage' offre.pk %}"
+                           class="button-primary">
+                            Voir l'offre →
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <p>
+                        Aucune offre de stage disponible pour le moment.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- OFFRES D'EMPLOI -->
+            <h3>💼 Offres d'emploi</h3>
+
+            <div class="service-grid">
+
+                {% for offre in offres_emploi %}
+
+                    <article class="service-card">
+
+                        <div class="service-icon">💼</div>
+
+                        <h3>{{ offre.titre }}</h3>
+
+                        <p>
+                            {{ offre.description|truncatewords:20 }}
+                        </p>
+
+                        <p>
+                            <strong>Entreprise :</strong>
+                            {{ offre.entreprise.nom }}
+                        </p>
+
+                        <p>
+                            <strong>Type de contrat :</strong>
+                            {{ offre.type_contrat }}
+                        </p>
+
+                        <p>
+                            <strong>Domaine :</strong>
+                            {{ offre.domaine }}
+                        </p>
+
+                        <p>
+                            <strong>Lieu :</strong>
+                            {{ offre.lieu }}
+                        </p>
+
+                        {% if offre.date_limite %}
+                            <p>
+                                <strong>Date limite :</strong>
+                                {{ offre.date_limite|date:"d/m/Y" }}
+                            </p>
+                        {% endif %}
+
+                        <a href="{% url 'accueil:detail_offre' 'emploi' offre.pk %}"
+                           class="button-primary">
+                            Voir l'offre →
+                        </a>
+
+                    </article>
+
+                {% empty %}
+
+                    <p>
+                        Aucune offre d'emploi disponible pour le moment.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             NOS SERVICES
+        ====================================== -->
+        <section class="services section">
+
+            <div class="section-title">
+                <span>NOS SERVICES</span>
+
+                <h2>Explorez les opportunités SunuJob</h2>
+
+                <p>
+                    Tout ce dont vous avez besoin pour avancer
+                    professionnellement.
+                </p>
+            </div>
+
+            <div class="service-grid">
+
+                <article class="service-card">
+
+                    <div class="service-icon">🎓</div>
+
+                    <h3>Offres de stage</h3>
+
+                    <p>
+                        Développez vos compétences et obtenez
+                        une première expérience professionnelle.
+                    </p>
+
+                    <a href="#offres">
+                        Découvrir les stages →
+                    </a>
+
+                </article>
+
+                <article class="service-card">
+
+                    <div class="service-icon">💼</div>
+
+                    <h3>Offres d'emploi</h3>
+
+                    <p>
+                        Découvrez des opportunités adaptées
+                        à votre formation et à vos compétences.
+                    </p>
+
+                    <a href="#offres">
+                        Découvrir les emplois →
+                    </a>
+
+                </article>
+
+                <article class="service-card">
+
+                    <div class="service-icon">🏢</div>
+
+                    <h3>Recrutement</h3>
+
+                    <p>
+                        Les entreprises peuvent publier leurs offres
+                        et trouver de nouveaux talents.
+                    </p>
+
+                    <a href="#entreprises">
+                        Espace entreprises →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             COMMENT ÇA MARCHE
+        ====================================== -->
+        <section class="how-section" id="comment-ca-marche">
+
+            <div class="section-title">
+                <span>COMMENT ÇA MARCHE ?</span>
+
+                <h2>Commencez en trois étapes simples</h2>
+
+                <p>
+                    Votre prochaine opportunité est plus proche
+                    que vous ne le pensez.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <article class="step">
+
+                    <div class="step-number">01</div>
+                    <div class="step-icon">👤</div>
+
+                    <h3>Créez votre compte</h3>
+
+                    <p>
+                        Inscrivez-vous et complétez votre profil candidat.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔎</div>
+
+                    <h3>Recherchez une offre</h3>
+
+                    <p>
+                        Explorez les stages et les emplois disponibles.
+                    </p>
+
+                </article>
+
+                <article class="step">
+
+                    <div class="step-number">03</div>
+                    <div class="step-icon">📨</div>
+
+                    <h3>Déposez votre candidature</h3>
+
+                    <p>
+                        Postulez et suivez l'évolution de votre candidature.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             ESPACE ENTREPRISES
+        ====================================== -->
+        <section class="companies-section" id="entreprises">
+
+            <div class="companies-text">
+
+                <span>ESPACE ENTREPRISES</span>
+
+                <h2>
+                    Recrutez les talents de demain avec SunuJob.
+                </h2>
+
+                <p>
+                    Présentez votre entreprise, publiez vos offres
+                    de stage et d'emploi et gérez les candidatures
+                    depuis votre espace professionnel.
+                </p>
+
+                {% if user.is_authenticated and user.profil_entreprise %}
+
+                    <a href="{% url 'accueil:tableau_entreprise' %}"
+                       class="companies-button">
+                        Accéder à mon espace →
+                    </a>
+
+                {% elif not user.is_authenticated %}
+
+                    <a href="{% url 'accueil:inscription' %}?type=entreprise"
+                       class="companies-button">
+                        Rejoindre SunuJob →
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <div class="companies-visual">
+
+                <div class="companies-symbol">🏢</div>
+
+                <h3>
+                    Votre entreprise mérite les meilleurs talents.
+                </h3>
+
+                <p>
+                    Rejoignez la communauté SunuJob.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             À PROPOS DE SUNUJOB
+        ====================================== -->
+        <section class="about-section section" id="apropos">
+
+            <div class="section-title">
+
+                <span>À PROPOS DE SUNUJOB</span>
+
+                <h2>
+                    Connecter les talents aux opportunités professionnelles.
+                </h2>
+
+                <p>
+                    SunuJob est une plateforme de gestion des stages
+                    et des offres d'emploi qui facilite la mise en
+                    relation entre les étudiants et les entreprises.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             NOTRE ÉQUIPE
+        ====================================== -->
+        <section class="team-section" id="equipe">
+
+            <div class="team-container">
+
+                <!-- TITRE DE LA SECTION -->
+                <div class="team-heading">
+
+                    <span class="team-subtitle">
+                        QUI SOMMES-NOUS ?
+                    </span>
+
+                    <h2>
+                        Notre équipe <span>SunuJob</span>
+                    </h2>
+
+                    <p>
+                        Une équipe engagée et dynamique, réunie autour
+                        d'une même ambition : faciliter l'accès aux
+                        stages et aux emplois.
+                    </p>
+
+                </div>
+
+
+                <!-- CARTES DES MEMBRES -->
+                <div class="team-grid">
+
+                    <!-- MEMBRE 1 -->
+                    <div class="team-card">
+
+                        <img src="{% static 'accueil/img/equipe/abdoulaye.jpg' %}"
+                             alt="Abdoulaye Diop"
+                             class="team-photo">
+
+                        <h3>Abdoulaye Diop</h3>
+
+                        <span class="team-role">
+                            Membre de l'équipe
+                        </span>
+
+                        <p>
+                            Participation à la coordination du projet
+                            et au développement de la plateforme.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MEMBRE 2 -->
+                    <div class="team-card">
+
+                        <img src="{% static 'accueil/img/equipe/mame-maty.jpeg' %}"
+                             alt="Mame Maty Diakhate"
+                             class="team-photo">
+
+                        <h3>Mame Maty Diakhate</h3>
+
+                        <span class="team-role">
+                            Membre de l'équipe
+                        </span>
+
+                        <p>
+                            Participation à l'analyse des besoins
+                            et à la conception de la plateforme.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MEMBRE 3 -->
+                    <div class="team-card">
+
+                        <img src="{% static 'accueil/img/equipe/abdourahman.jpeg' %}"
+                             alt="Abdourahman Dia"
+                             class="team-photo">
+
+                        <h3>Abdourahman Dia</h3>
+
+                        <span class="team-role">
+                            Membre de l'équipe
+                        </span>
+
+                        <p>
+                            Participation au développement et à
+                            l'intégration des fonctionnalités.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MEMBRE 4 -->
+                    <div class="team-card">
+
+                        <img src="{% static 'accueil/img/equipe/aisatou.jpeg' %}"
+                             alt="Aisatou Diouf"
+                             class="team-photo">
+
+                        <h3>Aisatou Diouf</h3>
+
+                        <span class="team-role">
+                            Membre de l'équipe
+                        </span>
+
+                        <p>
+                            Participation à la conception des interfaces
+                            et à l'organisation du contenu.
+                        </p>
+
+                    </div>
+
+
+                    <!-- MEMBRE 5 -->
+                    <div class="team-card">
+
+                        <img src="{% static 'accueil/img/equipe/mame-diarra.jpeg' %}"
+                             alt="Mame Diarra Bousoo Sambe"
+                             class="team-photo">
+
+                        <h3>Mame Diarra Bousoo Sambe</h3>
+
+                        <span class="team-role">
+                            Membre de l'équipe
+                        </span>
+
+                        <p>
+                            Participation aux tests, à la vérification
+                            et à l'amélioration de la plateforme.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             CONTACT
+        ====================================== -->
+        <section class="contact-section section" id="contact">
+
+            <div>
+
+                <span>CONTACT</span>
+
+                <h2>Contactez notre équipe</h2>
+
+                <p>
+                    Une question sur les stages, les emplois ou
+                    les entreprises ? Nous sommes à votre écoute.
+                </p>
+
+            </div>
+
+            <div class="contact-info">
+
+                <p>📍 Sénégal</p>
+
+                <p>
+                    ✉ Contactez notre équipe via la plateforme.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =====================================
+         PIED DE PAGE
+    ====================================== -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <a href="#accueil" class="logo footer-logo">
+                    Sunu<span>Job</span>
+                </a>
+
+                <p>
+                    Connecter les talents aux opportunités professionnelles.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>Navigation</h3>
+
+                <a href="#accueil">Accueil</a>
+                <a href="#offres">Offres</a>
+                <a href="#entreprises">Entreprises</a>
+                <a href="#apropos">À propos</a>
+                <a href="#equipe">Notre équipe</a>
+
+            </div>
+
+
+            <div>
+
+                <h3>Informations</h3>
+
+                <a href="#contact">Contact</a>
+                <a href="#contact">Assistance</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            © 2026 SunuJob. Tous droits réservés.
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script src="{% static 'accueil/js/script.js' %}"></script>
+
+</body>
+</html>

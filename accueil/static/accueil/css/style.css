@@ -1,0 +1,1302 @@
+
+/* =========================================
+   SUNUJOB - STYLE PRINCIPAL
+   ========================================= */
+
+/* 1. CONFIGURATION GÉNÉRALE */
+
+:root {
+    --primary: #073B2A;
+    --primary-light: #0D6246;
+    --secondary: #F4B942;
+    --background: #F5F8F6;
+    --white: #FFFFFF;
+    --text: #26352E;
+    --muted: #718078;
+    --border: #E2EAE5;
+    --shadow: 0 10px 30px rgba(7, 59, 42, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.section {
+    padding: 85px 8%;
+}
+
+
+/* 2. MENU DE NAVIGATION */
+
+.header {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 29px;
+    font-weight: 800;
+    line-height: 1.1;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.logo span {
+    color: var(--secondary);
+    display: inline;
+}
+
+.logo small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navigation a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: var(--primary-light);
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.header-buttons form {
+    margin: 0;
+}
+
+.header-buttons a,
+.header-buttons button {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login {
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    background: var(--white);
+}
+
+.login:hover {
+    background: var(--background);
+}
+
+.register {
+    color: var(--white);
+    background: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.register:hover {
+    background: var(--primary-light);
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* 3. GRANDE BANNIÈRE */
+
+.hero {
+    min-height: 570px;
+    padding: 75px 8%;
+    background: linear-gradient(120deg, #F2F8F4, #FFFFFF);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-text {
+    max-width: 650px;
+}
+
+.tagline {
+    display: inline-block;
+    color: var(--primary-light);
+    background: #E3F1E9;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    margin-bottom: 23px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--secondary);
+    display: block;
+}
+
+.hero-text p {
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 540px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.button-primary,
+.button-secondary,
+.companies-button {
+    display: inline-block;
+    padding: 14px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.button-primary {
+    color: var(--white);
+    background: var(--primary);
+}
+
+.button-primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    color: var(--primary);
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+
+.button-secondary:hover {
+    background: var(--background);
+}
+
+.hero-image {
+    width: 100%;
+    max-width: 550px;
+    justify-self: end;
+}
+
+.hero-image img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+}
+
+
+/* 4. TITRES DES SECTIONS */
+
+.section-title {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.section-title span {
+    color: var(--primary-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-title h2 {
+    color: var(--primary);
+    font-size: clamp(25px, 3vw, 36px);
+    line-height: 1.25;
+    margin: 12px 0;
+}
+
+.section-title p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+
+/* 5. BARRE DE RECHERCHE */
+
+.search-section {
+    padding: 75px 8%;
+    background: var(--white);
+}
+
+.search-form {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 15px;
+    align-items: end;
+}
+
+.search-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-field label {
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: #FAFCFA;
+    color: var(--text);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    border-color: var(--primary-light);
+}
+
+.search-button {
+    min-height: 48px;
+    padding: 12px 22px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-button:hover {
+    background: var(--primary-light);
+}
+
+
+/* 6. OFFRES ET CARTES */
+
+.services {
+    background: var(--background);
+}
+
+.services > h3 {
+    color: var(--primary);
+    font-size: 23px;
+    margin: 35px 0 20px;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 27px;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.035);
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    background: #E8F3EC;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    color: var(--primary);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.service-card p strong {
+    color: var(--text);
+}
+
+.service-card .button-primary {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.service-card > a:not(.button-primary) {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--primary-light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.service-card > a:not(.button-primary):hover {
+    text-decoration: underline;
+}
+
+
+/* 7. COMMENT ÇA MARCHE */
+
+.how-section {
+    padding: 85px 8%;
+    background: var(--white);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.step {
+    text-align: center;
+    padding: 30px 25px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    position: relative;
+}
+
+.step-number {
+    color: #DCEBE1;
+    font-size: 42px;
+    font-weight: 800;
+}
+
+.step-icon {
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.step h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.step p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* 8. ESPACE ENTREPRISES */
+
+.companies-section {
+    padding: 75px 8%;
+    background: var(--primary);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.companies-text > span {
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.companies-text h2 {
+    color: var(--white);
+    font-size: clamp(27px, 3.5vw, 40px);
+    line-height: 1.25;
+    margin: 18px 0;
+}
+
+.companies-text p {
+    color: #D6E4DB;
+    margin-bottom: 25px;
+}
+
+.companies-button {
+    color: var(--primary);
+    background: var(--secondary);
+}
+
+.companies-button:hover {
+    background: #FFD16B;
+}
+
+.companies-visual {
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+}
+
+.companies-symbol {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.companies-visual h3 {
+    color: var(--white);
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.companies-visual p {
+    color: #D6E4DB;
+}
+
+
+/* 9. À PROPOS */
+
+.about-section {
+    background: var(--background);
+}
+
+.about-section .section-title {
+    max-width: 850px;
+}
+
+.about-section .section-title p {
+    line-height: 1.9;
+}
+
+
+/* 10. CONTACT */
+
+.contact-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 35px;
+    background: var(--white);
+}
+
+.contact-section span {
+    color: var(--primary-light);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.contact-section h2 {
+    color: var(--primary);
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.contact-section p {
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.contact-info {
+    padding: 25px;
+    border-radius: 12px;
+    background: var(--background);
+}
+
+
+/* 11. PIED DE PAGE */
+
+.footer {
+    padding: 55px 8% 0;
+    background: #052B20;
+    color: var(--white);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer-logo {
+    color: var(--white);
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.footer-content p {
+    color: #C4D4CB;
+    max-width: 350px;
+    font-size: 14px;
+}
+
+.footer-content h3 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.footer-content a:not(.logo) {
+    display: block;
+    color: #D6E4DB;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.footer-content a:not(.logo):hover {
+    color: var(--secondary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #C4D4CB;
+    font-size: 13px;
+}
+
+
+/* 12. RESPONSIVE - TABLETTES */
+
+@media (max-width: 1100px) {
+
+    .header {
+        padding: 15px 4%;
+        gap: 15px;
+    }
+
+    .navigation {
+        gap: 13px;
+    }
+
+    .navigation a {
+        font-size: 13px;
+    }
+
+    .header-buttons a,
+    .header-buttons button {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .hero,
+    .companies-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .section,
+    .search-section,
+    .how-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+}
+
+
+/* 13. RESPONSIVE - MOBILES */
+
+@media (max-width: 850px) {
+
+    .header {
+        flex-wrap: wrap;
+        min-height: 75px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .navigation {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        order: 3;
+        padding: 10px 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .navigation a {
+        width: 100%;
+        padding: 12px 5px;
+    }
+
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+        order: 4;
+        padding-bottom: 8px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 60px 6%;
+    }
+
+    .hero-text {
+        margin: 0 auto;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        justify-self: center;
+        max-width: 600px;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-button {
+        grid-column: 1 / -1;
+    }
+
+    .service-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .companies-section {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .contact-section {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 14. PETITS ÉCRANS */
+
+@media (max-width: 550px) {
+
+    .section,
+    .search-section,
+    .how-section {
+        padding: 55px 5%;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .hero {
+        padding: 50px 5%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-text p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .search-form {
+        grid-template-columns: 1fr;
+        padding: 18px;
+    }
+
+    .search-button {
+        grid-column: auto;
+    }
+
+    .service-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .services > h3 {
+        font-size: 20px;
+    }
+
+    .companies-section {
+        padding: 55px 5%;
+    }
+
+    .contact-section h2 {
+        font-size: 26px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .header-buttons {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* MESSAGES DJANGO */
+
+.django-messages {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.django-message {
+    background: #E8F5E9;
+    color: #073B2A;
+    border-left: 5px solid #0B7A46;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.django-messages {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+.django-message {
+    background: #E8F5E9;
+    color: #073B2A;
+    border-left: 5px solid #0B7A46;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 7px;
+}
+
+
+
+/* =====================================
+   AMELIORATION DE LA VISIBILITE SUNUJOB
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    color: #071d38;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Paragraphes */
+p {
+    color: #34445a;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Titres principaux */
+h1 {
+    color: #071d38;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+h2 {
+    color: #071d38;
+    font-size: 29px;
+    font-weight: 750;
+}
+
+h3 {
+    color: #071d38;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+/* Navigation */
+nav a {
+    color: #071d38;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Informations des offres */
+.offre-card,
+.offer-card,
+.card {
+    color: #071d38;
+}
+
+.offre-card p,
+.offer-card p,
+.card p {
+    color: #34445a;
+    font-size: 15px;
+}
+
+/* Textes secondaires */
+small,
+.text-muted {
+    color: #526174;
+}
+
+/* Boutons */
+button,
+.btn,
+a.button {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+/* Tableaux */
+table th {
+    color: #071d38;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+table td {
+    color: #263449;
+    font-size: 15px;
+}
+
+/* Champs de formulaire */
+input,
+select,
+textarea {
+    color: #071d38;
+    font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #68788c;
+    opacity: 1;
+}
+
+/* Pied de page */
+footer {
+    color: #ffffff;
+}
+
+footer p,
+footer a {
+    color: #f1f5f9;
+}
+
+
+
+/* =========================================
+   SECTION NOTRE EQUIPE - SUNUJOB
+========================================= */
+
+.team-section {
+    padding: 85px 7%;
+    background: #f5f8fc;
+}
+
+.team-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* TITRE */
+
+.team-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.team-subtitle {
+    display: inline-block;
+    color: #d6a000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.team-heading h2 {
+    color: #071d38;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.team-heading h2 span {
+    color: #d6a000;
+}
+
+.team-heading p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* GRILLE DES MEMBRES */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* CARTE MEMBRE */
+
+.team-card {
+    background: #ffffff;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(7, 29, 56, 0.10);
+    border-color: #ffc929;
+}
+
+/* AVATAR */
+
+.team-avatar {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #071d38;
+    color: #ffc929;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+/* NOM */
+
+.team-card h3 {
+    color: #071d38;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* FONCTION */
+
+.team-role {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #fff5d6;
+    color: #9a7200;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* DESCRIPTION */
+
+.team-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* RESPONSIVE TABLETTE */
+
+@media (max-width: 900px) {
+
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* RESPONSIVE TELEPHONE */
+
+@media (max-width: 600px) {
+
+    .team-section {
+        padding: 60px 5%;
+    }
+
+    .team-heading h2 {
+        font-size: 28px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-card {
+        padding: 28px 20px;
+    }
+
+}
+
+
+
+/* =====================================
+   SECTION NOTRE EQUIPE - SUNUJOB
+===================================== */
+
+.team-section {
+    padding: 85px 7%;
+    background: #f5f8fc;
+}
+
+.team-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Titre */
+.team-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+.team-subtitle {
+    display: inline-block;
+    color: #d6a000;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.team-heading h2 {
+    color: #071d38;
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.team-heading h2 span {
+    color: #d6a000;
+}
+
+.team-heading p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Grille des membres */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Carte membre */
+.team-card {
+    background: #ffffff;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(7, 29, 56, 0.10);
+    border-color: #ffc929;
+}
+
+
+
+/* Nom */
+.team-card h3 {
+    color: #071d38;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+/* Fonction */
+.team-role {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #fff5d6;
+    color: #9a7200;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+/* Description */
+.team-card p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* Tablettes */
+@media (max-width: 900px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Téléphones */
+@media (max-width: 600px) {
+    .team-section {
+        padding: 60px 5%;
+    }
+
+    .team-heading h2 {
+        font-size: 28px;
+    }
+
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .team-card {
+        padding: 28px 20px;
+    }
+}
+
+
+
+
+/* PHOTOS DES MEMBRES */
+
+.team-photo {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    object-position: center;
+
+    display: block;
+    margin: 0 auto 22px;
+
+    border: 3px solid #ffc929;
+    border-radius: 12px;
+
+    /* Ne pas accentuer le grain */
+    filter: none;
+
+    image-rendering: auto;
+}

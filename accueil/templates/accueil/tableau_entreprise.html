@@ -1,0 +1,872 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord entreprise | SunuJob</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263449;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 260px;
+            height: 100vh;
+            background: linear-gradient(180deg, #071d38, #087f83);
+            padding: 30px 20px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .logo span {
+            color: #ffc928;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            margin-bottom: 45px;
+            color: #dce8ef;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #c3d2df;
+            margin-bottom: 18px;
+        }
+
+        .menu a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            transition: .3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #ffc928;
+            color: #071d38;
+        }
+
+        .logout {
+            margin-top: 30px;
+        }
+
+        .logout button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #ffc928;
+            color: #071d38;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .main {
+            margin-left: 260px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+            color: #071d38;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #758397;
+        }
+
+        .user {
+            background: white;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: #087f83;
+            font-size: 22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 13px;
+            border-left: 5px solid #087f83;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .stat-card p {
+            color: #7b8795;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            color: #071d38;
+        }
+
+        .yellow { border-color: #ffc928; }
+        .blue { border-color: #269bd1; }
+        .green { border-color: #28a56a; }
+        .red { border-color: #e66b80; }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px #00000008;
+        }
+
+        .panel h2 {
+            color: #087f83;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 15px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        th {
+            color: #758397;
+            background: #f8fafc;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #fff4d5;
+            color: #9b7100;
+        }
+
+        .status.accepted {
+            background: #e1f6e9;
+            color: #16834a;
+        }
+
+        .status.rejected {
+            background: #ffe5e8;
+            color: #c33c50;
+        }
+
+        .status.progress {
+            background: #e1f1ff;
+            color: #176ba6;
+        }
+
+        .action-form {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 7px;
+        }
+
+        .action-form select {
+            padding: 8px;
+            border: 1px solid #dce2e9;
+            border-radius: 6px;
+        }
+
+        .action-form button {
+            padding: 8px 12px;
+            border: none;
+            background: #087f83;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .empty {
+            text-align: center;
+            color: #8793a2;
+            padding: 25px;
+        }
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 13px;
+            background: #e1f6e9;
+            color: #16834a;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .publish-button,
+        .edit-button,
+        .delete-button,
+        .cancel-button {
+            display: inline-block;
+            padding: 10px 13px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 3px;
+        }
+
+        .publish-button {
+            background: #087f83;
+            color: white;
+        }
+
+        .edit-button {
+            background: #e1f1ff;
+            color: #176ba6;
+        }
+
+        .delete-button {
+            background: #ffe5e8;
+            color: #c33c50;
+        }
+
+        .cancel-button {
+            background: #edf0f4;
+            color: #263449;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-control,
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce2e9;
+            border-radius: 7px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .field-error {
+            color: #c33c50;
+            margin-top: 5px;
+            font-size: 13px;
+        }
+
+        .form-error {
+            color: #c33c50;
+            margin-bottom: 15px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #8793a2;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- MENU LATERAL -->
+<aside class="sidebar">
+
+    <div class="logo">Sunu<span>Job</span></div>
+    <div class="subtitle">ESPACE ENTREPRISE</div>
+
+    <div class="menu-title">MENU PRINCIPAL</div>
+
+    <nav class="menu">
+        <a href="{% url 'accueil:home' %}">🏠 Accueil</a>
+
+        <a href="{% url 'accueil:tableau_entreprise' %}"
+           class="active">
+            📊 Tableau de bord
+        </a>
+
+        <a href="#offres">💼 Mes offres</a>
+        <a href="#candidatures">👥 Candidatures reçues</a>
+    </nav>
+
+    <form method="POST"
+          action="{% url 'accueil:deconnexion' %}"
+          class="logout">
+        {% csrf_token %}
+        <button type="submit">🚪 Déconnexion</button>
+    </form>
+
+</aside>
+
+
+<!-- CONTENU PRINCIPAL -->
+<main class="main">
+
+    <header class="header">
+
+        <div>
+            <h1>Tableau de bord entreprise</h1>
+            <p>
+                Bienvenue {{ entreprise.nom }} !
+                Gérez vos offres et vos recrutements depuis votre espace.
+            </p>
+        </div>
+
+        <div class="user">
+            👤 {{ request.user.username }}
+        </div>
+
+    </header>
+
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <!-- STATISTIQUES -->
+    <h2 class="section-title">Vue générale</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <p>📋 Total des offres</p>
+            <h2>{{ total_offres }}</h2>
+        </div>
+
+        <div class="stat-card yellow">
+            <p>👥 Candidatures reçues</p>
+            <h2>{{ total_candidatures }}</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <p>⏳ Soumises</p>
+            <h2>{{ total_soumises }}</h2>
+        </div>
+
+        <div class="stat-card green">
+            <p>✅ Acceptées</p>
+            <h2>{{ total_acceptees }}</h2>
+        </div>
+
+        <div class="stat-card red">
+            <p>❌ Refusées</p>
+            <h2>{{ total_refusees }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>🔎 En cours d'étude</p>
+            <h2>{{ total_en_cours }}</h2>
+        </div>
+
+        <div class="stat-card yellow">
+            <p>🎓 Offres de stage</p>
+            <h2>{{ total_stages }}</h2>
+        </div>
+
+        <div class="stat-card blue">
+            <p>💼 Offres d'emploi</p>
+            <h2>{{ total_emplois }}</h2>
+        </div>
+
+    </section>
+
+
+    <!-- FORMULAIRE DE PUBLICATION OU MODIFICATION -->
+    {% if formulaire_offre %}
+
+        <section class="panel" id="formulaire-offre">
+
+            <h2>
+                {% if mode_formulaire == 'modification' %}
+                    ✏️ Modifier une offre
+                {% else %}
+                    ➕ Publier une nouvelle offre
+                {% endif %}
+            </h2>
+
+            <form method="POST"
+                  action="{% if mode_formulaire == 'modification' %}{% url 'accueil:modifier_offre' type_offre_form offre_a_modifier.pk %}{% else %}{% url 'accueil:publier_offre' %}{% endif %}">
+
+                {% csrf_token %}
+
+                {% if mode_formulaire == 'creation' %}
+                    <div class="form-group">
+                        <label for="type_offre">Type d'offre</label>
+
+                        <select name="type_offre"
+                                id="type_offre"
+                                class="form-control"
+                                onchange="changerTypeOffre(this.value)">
+
+                            <option value="stage"
+                                {% if type_offre_form == 'stage' %}selected{% endif %}>
+                                Stage
+                            </option>
+
+                            <option value="emploi"
+                                {% if type_offre_form == 'emploi' %}selected{% endif %}>
+                                Emploi
+                            </option>
+
+                        </select>
+                    </div>
+                {% endif %}
+
+                {% if formulaire_offre.non_field_errors %}
+                    <div class="form-error">
+                        {{ formulaire_offre.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                {% for field in formulaire_offre %}
+                    <div class="form-group">
+
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% if field.errors %}
+                            <div class="field-error">
+                                {{ field.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% endfor %}
+
+                <div class="form-actions">
+
+                    <button type="submit" class="publish-button">
+                        {% if mode_formulaire == 'modification' %}
+                            Enregistrer les modifications
+                        {% else %}
+                            Publier l'offre
+                        {% endif %}
+                    </button>
+
+                    <a href="{% url 'accueil:tableau_entreprise' %}"
+                       class="cancel-button">
+                        Annuler
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    {% endif %}
+
+
+    <!-- MES OFFRES -->
+    <section class="panel" id="offres">
+
+        <div class="panel-heading">
+
+            <h2>💼 Mes offres publiées</h2>
+
+            <div>
+                <a href="{% url 'accueil:publier_offre' %}?type=stage"
+                   class="publish-button">
+                    + Publier un stage
+                </a>
+
+                <a href="{% url 'accueil:publier_offre' %}?type=emploi"
+                   class="publish-button">
+                    + Publier un emploi
+                </a>
+            </div>
+
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Type</th>
+                        <th>Lieu</th>
+                        <th>Publication</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for offre in offres_stage %}
+                        <tr>
+
+                            <td>{{ offre.titre }}</td>
+                            <td>Stage</td>
+                            <td>{{ offre.lieu }}</td>
+                            <td>{{ offre.date_publication|date:"d/m/Y" }}</td>
+
+                            <td>
+                                {% if offre.active %}
+                                    <span class="status accepted">Active</span>
+                                {% else %}
+                                    <span class="status rejected">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'accueil:modifier_offre' 'stage' offre.pk %}"
+                                   class="edit-button">
+                                    Modifier
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'accueil:supprimer_offre' 'stage' offre.pk %}"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Confirmer la suppression ou la désactivation de cette offre ?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="delete-button">
+                                        Supprimer
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+
+
+                    {% for offre in offres_emploi %}
+                        <tr>
+
+                            <td>{{ offre.titre }}</td>
+                            <td>Emploi</td>
+                            <td>{{ offre.lieu }}</td>
+                            <td>{{ offre.date_publication|date:"d/m/Y" }}</td>
+
+                            <td>
+                                {% if offre.active %}
+                                    <span class="status accepted">Active</span>
+                                {% else %}
+                                    <span class="status rejected">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <a href="{% url 'accueil:modifier_offre' 'emploi' offre.pk %}"
+                                   class="edit-button">
+                                    Modifier
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'accueil:supprimer_offre' 'emploi' offre.pk %}"
+                                      style="display:inline;"
+                                      onsubmit="return confirm('Confirmer la suppression ou la désactivation de cette offre ?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="delete-button">
+                                        Supprimer
+                                    </button>
+
+                                </form>
+                            </td>
+
+                        </tr>
+                    {% endfor %}
+
+
+                    {% if not offres_stage and not offres_emploi %}
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Vous n'avez pas encore publié d'offre.
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- CANDIDATURES RECUES -->
+    <section class="panel" id="candidatures">
+
+        <h2>👥 Candidatures reçues</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Candidat</th>
+                        <th>Offre</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Statut actuel</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for candidature in candidatures %}
+
+                        <tr>
+
+                            <td>
+                                {{ candidature.etudiant.prenom }}
+                                {{ candidature.etudiant.nom }}
+                            </td>
+
+                            <td>
+                                {% if candidature.offre_stage %}
+                                    {{ candidature.offre_stage.titre }}
+                                {% elif candidature.offre_emploi %}
+                                    {{ candidature.offre_emploi.titre }}
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {% if candidature.offre_stage %}
+                                    Stage
+                                {% else %}
+                                    Emploi
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                {{ candidature.date_candidature|date:"d/m/Y" }}
+                            </td>
+
+                            <td>
+                                {% if candidature.statut == 'acceptee' %}
+                                    <span class="status accepted">
+                                        Acceptée
+                                    </span>
+
+                                {% elif candidature.statut == 'refusee' %}
+                                    <span class="status rejected">
+                                        Refusée
+                                    </span>
+
+                                {% elif candidature.statut == 'en_cours' %}
+                                    <span class="status progress">
+                                        En cours
+                                    </span>
+
+                                {% else %}
+                                    <span class="status">
+                                        Soumise
+                                    </span>
+                                {% endif %}
+                            </td>
+
+                            <!-- ACTIONS SUR LA CANDIDATURE -->
+                            <td>
+
+                                <!-- CONSULTER LE PROFIL DU CANDIDAT -->
+                                <a href="{% url 'accueil:detail_candidat' candidature.pk %}"
+                                   class="edit-button">
+                                    👤 Voir le profil
+                                </a>
+
+                                <!-- CHANGER LE STATUT -->
+                                <form method="POST"
+                                      action="{% url 'accueil:changer_statut_candidature' candidature.pk %}"
+                                      class="action-form">
+
+                                    {% csrf_token %}
+
+                                    <select name="statut" required>
+
+                                        <option value="en_cours"
+                                            {% if candidature.statut == 'en_cours' %}selected{% endif %}>
+                                            En cours
+                                        </option>
+
+                                        <option value="acceptee"
+                                            {% if candidature.statut == 'acceptee' %}selected{% endif %}>
+                                            Accepter
+                                        </option>
+
+                                        <option value="refusee"
+                                            {% if candidature.statut == 'refusee' %}selected{% endif %}>
+                                            Refuser
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">
+                                        Valider
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% empty %}
+
+                        <tr>
+                            <td colspan="6" class="empty">
+                                Aucune candidature reçue pour le moment.
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIED DE PAGE -->
+    <footer>
+        © 2026 SunuJob. Tous droits réservés.
+    </footer>
+
+</main>
+
+
+<script>
+    function changerTypeOffre(type) {
+        window.location.href =
+            "{% url 'accueil:publier_offre' %}?type=" + type;
+    }
+</script>
+
+</body>
+</html>
